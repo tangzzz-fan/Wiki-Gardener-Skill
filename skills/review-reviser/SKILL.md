@@ -1,10 +1,16 @@
 ---
 name: review-reviser
-description: 按 domain-expert 的 review-mode JSON 或人话审查报告逐条修订草稿，并输出 finding 处理账本。仅当用户明确要求“按审查报告修订”或“逐条应用 findings”时触发；普通润色、改写、审查或知识库整理不触发。
+version: "1.0.1"
+author: "tangzzz-fan"
+display_name: "审查修订助手"
+display_name_en: "Review Reviser"
+description: "Applies approved findings from a domain-expert review report line-by-line to a draft in 10_inbox/ and outputs a traceable finding ledger. 仅当用户明确要求「按审查报告修订」「逐条应用」「修订草稿」时触发。"
+description_zh: "按 domain-expert 的 review-mode JSON 或人话审查报告逐条修订草稿，并输出可追溯的 finding 处理账本。仅当用户明确要求「按审查报告修订」「逐条应用 findings」「按审稿意见改稿」时触发；普通润色、审查或知识库整理不触发。"
+description_en: "Deterministic draft reviser that applies approved findings from a domain-expert review report to a draft in 10_inbox/ while maintaining a finding-by-finding disposition ledger. Never modifies 20_领域/ or invents new review verdicts."
 license: MIT
-compatibility: No runtime scripts; expects a draft plus a domain-expert review-mode JSON or human-readable report.
+compatibility: No runtime scripts; expects a draft plus a domain-expert review-mode JSON or human-readable report. Compatible with WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   companion: domain-expert
 ---
 

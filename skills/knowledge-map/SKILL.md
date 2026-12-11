@@ -1,10 +1,16 @@
 ---
 name: knowledge-map
-description: 从知识库生成可追溯的 Mermaid 知识结构图或个人掌握图。用户说“知识地图”“思维导图”“结构化理解”“掌握地图”，或需要看清笔记关系与学习状态时触发。
+version: "1.0.1"
+author: "tangzzz-fan"
+display_name: "知识结构与掌握地图"
+display_name_en: "Knowledge Map"
+description: "Generates traceable Mermaid knowledge structure maps and personal mastery maps from your Markdown vault into 90_export/ (read-only on source notes). 当用户说「知识地图」「思维导图」「结构化理解」「掌握地图」时触发。"
+description_zh: "从个人知识库生成可追溯的 Mermaid 知识结构图或个人掌握图（叠加未学/学习中/已掌握/待复习状态），默认导出到 90_export/，对源笔记与学习状态严格只读。当用户说「生成知识地图」「思维导图」「结构化理解」「掌握地图」「看我哪里没学会」时触发。"
+description_en: "Read-only Mermaid visualizer for Markdown knowledge vaults. Builds traceable concept-structure maps and personal mastery overlays from Atlas/MOCs, explicit wikilinks, and optional knowledge-quiz indices, exporting to 90_export/ without altering source notes."
 license: MIT
-compatibility: Produces Mermaid Markdown; reads Markdown vaults and optional knowledge-quiz state.
+compatibility: Produces Mermaid Markdown; reads Markdown vaults and optional knowledge-quiz state. Compatible with WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   companion: presenting
 ---
 

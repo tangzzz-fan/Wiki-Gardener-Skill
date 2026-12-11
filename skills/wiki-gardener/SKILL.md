@@ -1,10 +1,16 @@
 ---
 name: wiki-gardener
-description: 自生长知识库的园丁与策展人。用于初始化、维护和培育 Karpathy LLM wiki 风格的原子笔记知识库（纯 Markdown、MOC 索引、双向链接）。触发场景：(1) 用户要搭建/初始化一个新知识库或 wiki；(2) 新内容需要归入知识库（吸附、分类、挂载）；(3) 知识库出现重复、主题偏离、内容过时等健康问题；(4) 定期知识库审计/园艺/去重/精简；(5) 用户提到"知识库生长""数字分身管理知识库""笔记策展"等意图。不适用于单篇笔记的纯文字润色（那是编辑任务，本 skill 只做诊断与结构决策）。
+version: "1.3.0"
+author: "tangzzz-fan"
+display_name: "知识库园丁"
+display_name_en: "Wiki Gardener"
+description: "Curator and gardener for self-growing Markdown knowledge vaults (MOCs, atomic notes, wikilinks, zero-dependency duplicate scan, health audits). Use when initializing a knowledge base, triaging inbox notes (merge/split/link/reject), or auditing vault duplication, decay, and drift."
+description_zh: "自生长知识库的园丁与策展人。用于初始化、维护和培育原子笔记知识库（纯 Markdown、MOC 索引、双向链接，内置零依赖重复簇检测脚本）。当用户说「初始化一个知识库」「整理一下 inbox」「给知识库做个体检」「知识库去重审计」「已有知识库接入」时触发。只做结构诊断与收录决策，不替代单篇文字润色。"
+description_en: "Gardener and curator for a self-growing local Markdown knowledge vault. Guides charter-based vault initialization, inbox triage (merge, split, cross-link, or reject with decision logs), and periodic health audits using a zero-dependency TF-IDF duplicate scanner. Trigger on vault setup, inbox intake, knowledge base auditing, or deduplication."
 license: MIT
-compatibility: Requires Python 3 and scikit-learn to run scripts/dup_scan.py for duplicate detection.
+compatibility: Zero external dependencies; scripts/dup_scan.py uses Python 3 standard library only (no pip install required). Compatible with WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor.
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   pair: domain-expert
 ---
 

@@ -1,9 +1,16 @@
 ---
 name: setup-knowledge-skills
-description: 本仓库知识库技能包的一次性引导（类 Matt Pocock 的 setup）。在用户刚用 npx skills 装完、问「怎么开始 / 装好了下一步」、或尚未选定笔记库（vault）时使用。确认 vault、探测并可选推荐 companion、说明分工与思考链路交接；不替代园丁访谈本身。
-compatibility: Works with wiki-gardener, domain-expert, and optional companions from the same skills pack. Bootstrap contract stays stable when companions are added or skipped.
+version: "1.4.0"
+author: "tangzzz-fan"
+display_name: "知识库技能包引导"
+display_name_en: "Setup Knowledge Skills"
+description: "One-time onboarding wizard for the Wiki Gardener knowledge-vault skill suite. Detects installed core and companion skills across WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor, confirms vault path, and hands off cleanly to wiki-gardener."
+description_zh: "知识库技能包的一次性安装后引导。在用户刚装完技能包、问「怎么开始 / 装好了下一步 / 运行 setup-knowledge-skills」、尚未选定笔记库（vault），或刚更新技能包想刷新技能包说明时触发。自动探测 WorkBuddy / Claude Code / Gemini CLI / Antigravity / Codex / Cursor 已装能力并指路。"
+description_en: "Post-install onboarding wizard for the Wiki Gardener knowledge-vault suite. Auto-detects installed skills across WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor, confirms your vault folder, writes local guidance notes, and hands off to wiki-gardener."
+license: MIT
+compatibility: Works with wiki-gardener, domain-expert, and optional companions (review-reviser, knowledge-quiz, knowledge-map). Compatible with WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   pair: wiki-gardener
 ---
 
@@ -42,7 +49,7 @@ metadata:
 - `learning`：基于已入库知识做理解检查，记录进 `00_系统/学习记录/`
 - `presenting`：导出到 `90_export/`，不进吸附
 
-呈现类不依赖 MCP 也能用（提示词 / shot list 回退）。本机若已配置 Cursor MCP 生图/识图，可点名「用 mcp-image 生图」「用 luma-vision 识图」；说明见仓库 `docs/MCP-图像能力.md`。**勿把密钥写进 vault 或本仓库。**
+呈现类不依赖 MCP 也能用（提示词 / shot list 回退）。若宿主客户端已配置生图/识图 MCP，可按客户端说明或仓库 `docs/MCP-图像能力.md` 调用；**勿把密钥写进 vault 或仓库**。
 
 ## 流程
 
@@ -56,12 +63,14 @@ metadata:
 
 **Companion 安装探测**（对 catalog 每项按序查，任一命中即算已装）：
 
-1. `~/.agents/skills/<name>/SKILL.md`  
-2. `~/.claude/skills/<name>/SKILL.md`（或有效符号链接）  
-3. `~/.codex/skills/<name>/SKILL.md`
-4. `~/.cursor/skills/<name>/SKILL.md`
-5. 当前工作区 `.cursor/skills/<name>/SKILL.md`
-6. 用户明确告知「已装 / 未装」时以用户为准
+1. `~/.workbuddy/skills/<name>/SKILL.md`（Windows 为 `%APPDATA%\WorkBuddy\skills\<name>\SKILL.md`）
+2. `~/.claude/skills/<name>/SKILL.md`（或有效符号链接）
+3. `~/.gemini/skills/<name>/SKILL.md`
+4. `~/.gemini/antigravity/skills/<name>/SKILL.md`
+5. `~/.codex/skills/<name>/SKILL.md`
+6. `~/.cursor/skills/<name>/SKILL.md` 或当前工作区 `.cursor/skills/<name>/SKILL.md`
+7. `~/.agents/skills/<name>/SKILL.md`
+8. 用户明确告知「已装 / 未装」时以用户为准
 
 逐项得到：`已装` / `未装`。向用户用一张短表汇报（不要念说明书）。
 
@@ -132,7 +141,7 @@ npx skills@latest add tangzzz-fan/Wiki-Gardener-Skill -g -y --skill '*'
 | 项 | 问法 | 落盘 |
 |---|---|---|
 | Vault 路径 | 「笔记库用当前文件夹，还是另指定路径？」 | 协作说明 |
-| 新库 or 已有 | 「从零初始化，还是接入已有 Markdown 库？」 | 分支；乱库见 `docs/已有知识库接入.md` |
+| 新库 or 已有 | 「从零初始化，还是接入已有 Markdown 库？」 | 分支；乱库走 `wiki-gardener` 的 `references/setup-wizard.md §1.1` 已有知识库接入 |
 | Companion（仅当有未装且用户可能要） | 「要不要选装思考、学习或呈现工具？都可以后装。」 | 选装则给 1b 命令；跳过则只记核心 |
 
 第三问若 vault/新旧已在前两问说清，可把「companion 选装」当作本轮唯一空档；用户赶时间则默认跳过选装。
