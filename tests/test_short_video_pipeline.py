@@ -12,8 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WG = ROOT / "skills" / "wiki-gardener"
 DE = ROOT / "skills" / "domain-expert"
-SEEDS = WG / "assets" / "domain-seeds"
-PERSONAS = WG / "assets" / "personas"
+SEEDS = WG / "domain-seeds"
+PERSONAS = WG / "personas"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import validate_skills as vs  # noqa: E402

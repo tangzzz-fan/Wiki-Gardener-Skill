@@ -30,7 +30,7 @@ COMPANION_CATEGORIES = {"thinking", "revision", "presenting", "learning"}
 COMPANION_SINKS = {"10_inbox", "00_系统/学习记录", "90_export"}
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REF_RE = re.compile(
-    r"`((?:references|assets|scripts)/[A-Za-z0-9_./\-]+)`"
+    r"`((?:references|assets|templates|personas|domain-seeds|scripts)/[A-Za-z0-9_./\-]+)`"
 )
 H2_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
 DOMAIN_SEED_REF_RE = re.compile(r"`domain-seeds/([^`]+?\.md)`")
@@ -167,7 +167,7 @@ def check_skill(skill_dir: Path) -> list[str]:
 
 
 def check_persona_file(path: Path, seeds_dir: Path) -> list[str]:
-    """Validate one assets/personas/*.md pack. Exportable for tests."""
+    """Validate one personas/*.md pack. Exportable for tests."""
     errors: list[str] = []
     rel = path.name
     text = path.read_text(encoding="utf-8")
@@ -208,7 +208,7 @@ def check_persona_file(path: Path, seeds_dir: Path) -> list[str]:
 
 
 def check_domain_seed_file(path: Path) -> list[str]:
-    """Validate one assets/domain-seeds/*.md pack. Exportable for tests."""
+    """Validate one domain-seeds/*.md pack. Exportable for tests."""
     errors: list[str] = []
     rel = path.name
     stem = path.stem
@@ -259,21 +259,21 @@ def check_persona_and_domain_seeds(skill_dir: Path) -> list[str]:
         return []
 
     errors: list[str] = []
-    personas_dir = skill_dir / "assets" / "personas"
-    seeds_dir = skill_dir / "assets" / "domain-seeds"
+    personas_dir = skill_dir / "personas"
+    seeds_dir = skill_dir / "domain-seeds"
 
     if not personas_dir.is_dir():
-        return ["wiki-gardener: 缺少 assets/personas/"]
+        return ["wiki-gardener: 缺少 personas/"]
     if not seeds_dir.is_dir():
-        return ["wiki-gardener: 缺少 assets/domain-seeds/"]
+        return ["wiki-gardener: 缺少 domain-seeds/"]
 
     persona_files = sorted(personas_dir.glob("*.md"))
     seed_files = sorted(seeds_dir.glob("*.md"))
 
     if not persona_files:
-        errors.append("wiki-gardener: assets/personas/ 至少需要 1 个 persona")
+        errors.append("wiki-gardener: personas/ 至少需要 1 个 persona")
     if not seed_files:
-        errors.append("wiki-gardener: assets/domain-seeds/ 至少需要 1 个域种子")
+        errors.append("wiki-gardener: domain-seeds/ 至少需要 1 个域种子")
 
     for path in persona_files:
         errors.extend(check_persona_file(path, seeds_dir))

@@ -1,7 +1,7 @@
 """Persona / domain-seed 资产契约：schema、交叉引用、setup-wizard 第零轮对齐。
 
 与 tests/fixtures/interview-personas/（访谈风格指纹）严格分离：
-本文件只锁 skills/wiki-gardener/assets/personas 与 assets/domain-seeds。
+本文件只锁 skills/wiki-gardener/wiki-gardener/personas 与 domain-seeds。
 """
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 WG = ROOT / "skills" / "wiki-gardener"
-PERSONAS_DIR = WG / "assets" / "personas"
-SEEDS_DIR = WG / "assets" / "domain-seeds"
+PERSONAS_DIR = WG / "personas"
+SEEDS_DIR = WG / "domain-seeds"
 WIZARD = WG / "references" / "setup-wizard.md"
 INTERVIEW_README = ROOT / "tests" / "fixtures" / "interview-personas" / "README.md"
 
@@ -34,8 +34,8 @@ def seed_files() -> list[Path]:
 def test_at_least_one_persona_and_seeds():
     assert PERSONAS_DIR.is_dir()
     assert SEEDS_DIR.is_dir()
-    assert persona_files(), "assets/personas/ 至少需要 1 个 persona"
-    assert seed_files(), "assets/domain-seeds/ 至少需要 1 个域种子"
+    assert persona_files(), "personas/ 至少需要 1 个 persona"
+    assert seed_files(), "domain-seeds/ 至少需要 1 个域种子"
 
 
 @pytest.mark.parametrize("path", persona_files(), ids=lambda p: p.name)
@@ -194,15 +194,15 @@ def test_interview_variants_reference_wizard_qs():
 def test_setup_wizard_has_round_zero():
     wizard = WIZARD.read_text(encoding="utf-8")
     assert "第零轮" in wizard
-    assert "assets/personas/" in wizard
+    assert "personas/" in wizard
     assert "都不像" in wizard
     assert "种子不是笼子" in wizard or "亲口确认" in wizard
     assert "用户确认" in wizard or "亲口确认" in wizard
 
 
 def test_naming_collision_docs():
-    """interview-personas ≠ assets/personas；scorer 不得指向资产包。"""
-    assert "assets/personas" not in str(sc.PERSONAS_DIR)
+    """interview-personas ≠ wiki-gardener/personas；scorer 不得指向资产包。"""
+    assert "wiki-gardener/personas" not in str(sc.PERSONAS_DIR)
     readme = INTERVIEW_README.read_text(encoding="utf-8")
-    assert "assets/personas" in readme
+    assert "wiki-gardener/personas" in readme
     assert "interview-personas" in readme or "风格" in readme

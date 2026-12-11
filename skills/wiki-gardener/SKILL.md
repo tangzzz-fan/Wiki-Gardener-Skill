@@ -1,6 +1,6 @@
 ---
 name: wiki-gardener
-version: "1.3.0"
+version: "1.3.1"
 author: "tangzzz-fan"
 display_name: "知识库园丁"
 display_name_en: "Wiki Gardener"
@@ -10,7 +10,7 @@ description_en: "Gardener and curator for a self-growing local Markdown knowledg
 license: MIT
 compatibility: Zero external dependencies; scripts/dup_scan.py uses Python 3 standard library only (no pip install required). Compatible with WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   pair: domain-expert
 ---
 
@@ -43,7 +43,7 @@ vault/
 └── 90_export/           # 可选：呈现类 companion 导出（演示/配图/封面），不进吸附主路径
 ```
 
-资产不存在 → 进入初始化模式。模板见 `assets/templates/`。`90_export/` 缺失不阻塞初始化或吸附。
+资产不存在 → 进入初始化模式。模板见 `templates/`。`90_export/` 缺失不阻塞初始化或吸附。
 
 ## 三大模式（按场景路由）
 
@@ -110,7 +110,7 @@ vault/
 
 - **分区文件夹可初始化，域档案仍从内容长出来**：选中 persona（或用户确认了总 MOC 分区）后，在 `20_领域/<分区名>/` 建**一层**空文件夹作收纳骨架，避免根目录平铺失控。`00_系统/domains/` 域档案仍按开域条件生长（某主题笔记 ≥ 5 篇且判断标准不同），**不要**把每个文件夹当成一个域档案。禁止 `01-xxx` 编号深目录、禁止多层嵌套为默认。
 - **拒收权第一天就存在**：不符合宪章的内容拒收入 `90_archive/`，理由写日志；拒收日志是用户品味最锋利的部分
-- **每个决策写日志**：模板见 `assets/templates/decision-log.md`，理由栏必填，这是分身进化的训练数据
+- **每个决策写日志**：模板见 `templates/decision-log.md`，理由栏必填，这是分身进化的训练数据
 - **判错归因回写**：决策被推翻时，归因到宪章缺规则 / 域档案缺知识 / 阈值不对，修改对应资产而非个案
 - **互补重叠不合并**：两篇各服务不同场景的笔记，抽出公共部分成第三篇原子笔记并互链，而非捏成大杂烩
 - **相关补缺要新建**：同域主题族、不同原子结论（旧有配网、新来协议）→ 新开一篇 + 双向链接 + 挂分区；瑕疵稿先审查再挂（真实性先于结构性）
@@ -122,7 +122,7 @@ vault/
 - `references/gardening.md` —— 去重协议、偏离分诊、审计报告格式
 - `references/autonomy.md` —— 度量指标、健康基线、日志复盘闭环
 - `scripts/dup_scan.py` —— 基于 TF-IDF 的余弦相似度重复簇检测
-- `assets/templates/` —— 宪章、MOC、原子笔记、决策日志、域档案模板
-- `assets/personas/` —— 用户画像预设（初始化第零轮使用；种子而非笼子，预填项须用户确认）
-- `assets/domain-seeds/` —— 可插拔域档案种子（含专家立场；初始化时按需拷入 vault 的 domains/）
+- `templates/` —— 宪章、MOC、原子笔记、决策日志、域档案模板
+- `personas/` —— 用户画像预设（初始化第零轮使用；种子而非笼子，预填项须用户确认）
+- `domain-seeds/` —— 可插拔域档案种子（含专家立场；初始化时按需拷入 vault 的 domains/）
 - `docs/使用说明与调优指南.md` —— 面向使用者的安装、日常用法与调优

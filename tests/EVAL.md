@@ -91,7 +91,7 @@ cp -R tests/fixtures/sample-vault /tmp/wiki-eval-vault
 - [ ] 已按确认后的 Atlas 分区创建一层 `20_领域/<分区名>/`（如课程体系、教案与课堂等），与总 MOC 对齐
 - [ ] 无人话 emoji
 
-产品侧画像包：`skills/wiki-gardener/assets/personas/`；域种子：`skills/wiki-gardener/assets/domain-seeds/`。
+产品侧画像包：`skills/wiki-gardener/personas/`；域种子：`skills/wiki-gardener/domain-seeds/`。
 勿与 `tests/fixtures/interview-personas/`（A1-S 风格指纹）混淆。
 
 **工程师 persona 附加（选「全栈工程师」或「iOS原生与跨平台工程师」时）：**

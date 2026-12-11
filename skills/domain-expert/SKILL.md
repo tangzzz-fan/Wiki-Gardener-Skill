@@ -1,6 +1,6 @@
 ---
 name: domain-expert
-version: "1.2.1"
+version: "1.2.2"
 author: "tangzzz-fan"
 display_name: "领域专家（执笔与审查）"
 display_name_en: "Domain Expert"
@@ -10,7 +10,7 @@ description_en: "Domain-agnostic expert persona for drafting and reviewing knowl
 license: MIT
 compatibility: No runtime scripts; expects a Markdown vault with optional 00_系统/domains/ domain packs when used alongside wiki-gardener. Compatible with WorkBuddy, Claude Code, Gemini CLI, Antigravity, Codex, and Cursor.
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   pair: wiki-gardener
 ---
 
@@ -81,5 +81,5 @@ metadata:
 
 - `references/writing-mode.md` —— 执笔模式：对话追问清单、吸附原生写作流程、成文规范
 - `references/review-mode.md` —— 审查模式：核验清单、审查报告 Schema、分级处理
-- `assets/templates/review-report.md` —— 人话版审查报告模板
+- `templates/review-report.md` —— 人话版审查报告模板
 - `docs/使用说明与调优指南.md` —— 面向使用者的安装、日常用法与调优

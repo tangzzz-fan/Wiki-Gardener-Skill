@@ -50,7 +50,7 @@ inbox 草稿若命中以下任一信号，**先走事实关卡，再做结构吸
 2. 术语命中统计：与 `00_系统/domains/` 各域档案的术语表比对，取命中率最高且显著领先第二名的域
 3. 以上都失败 → 用人话问用户：「这篇更像属于 X 还是 Y，还是个新主题？」
 
-命中无对应域档案且该主题笔记 ≥ 5 篇 → 提示用户是否开新域（用 `assets/templates/domain-pack.md` 建档）。
+命中无对应域档案且该主题笔记 ≥ 5 篇 → 提示用户是否开新域（用 `templates/domain-pack.md` 建档）。
 
 ## 2.1 关系判定（相对库内已有笔记）
 
@@ -158,5 +158,5 @@ inbox 草稿若命中以下任一信号，**先走事实关卡，再做结构吸
 
 - 文本类执行（rewrite/compress/correct/split 的具体落笔）：按编辑规范执行，保持知识骨架与既有链接不动
 - 结构类执行（merge/迁移/归档）：移动文件后必须更新全库反向链接与两侧 MOC；归档到 `90_archive/` 而非删除，正本注明来源
-- 每个决策按 `assets/templates/decision-log.md` 写日志，理由栏必填
-- 新建笔记遵循 `assets/templates/note.md` 的原子笔记格式（frontmatter + 标题即结论 + ≥1 个入链挂载）
+- 每个决策按 `templates/decision-log.md` 写日志，理由栏必填
+- 新建笔记遵循 `templates/note.md` 的原子笔记格式（frontmatter + 标题即结论 + ≥1 个入链挂载）
